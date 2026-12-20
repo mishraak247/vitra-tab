@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VitraTab</title>
+<link rel="icon" href="assets/icon32.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body data-theme="aurora">
+<div class="orb orb-a" aria-hidden="true"></div><div class="orb orb-b" aria-hidden="true"></div><div class="orb orb-c" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span>VitraTab</div>
+  <button id="settingsBtn" class="icon-btn" aria-haspopup="dialog">⚙ <span data-i18n="settings">Settings</span></button>
+</header>
+<main>
+  <section class="hero" aria-label="Clock">
+    <p id="dateLine" class="date"></p>
+    <h1 id="clock">--:--</h1>
+    <p id="greeting" class="greeting"></p>
+    <form id="searchForm" class="search" role="search">
+      <span aria-hidden="true">⌕</span>
+      <input id="searchInput" type="search" autocomplete="off" autofocus>
+      <button type="submit" aria-label="Search">→</button>
+    </form>
+  </section>
+
+  <section class="glass shortcuts" aria-labelledby="shortcutsTitle">
+    <div class="section-head"><h2 id="shortcutsTitle" data-i18n="shortcuts">Shortcuts</h2></div>
+    <div id="shortcutGrid" class="shortcut-grid"></div>
+    <form id="shortcutForm" class="inline-form">
+      <input id="shortcutTitle" maxlength="40" required>
+      <input id="shortcutUrl" inputmode="url" required>
+      <button type="submit" data-i18n="add">Add</button>
+    </form>
+  </section>
+
+  <div class="grid">
+    <section class="glass card" aria-labelledby="todoTitle">
+      <div class="section-head"><h2 id="todoTitle" data-i18n="todo">Today</h2><span id="todoMeta" class="meta"></span></div>
+      <div class="progress" aria-hidden="true"><span id="todoBar"></span></div>
+      <ul id="todoList" class="todo-list"></ul>
+      <form id="todoForm" class="inline-form"><input id="todoInput" maxlength="200" required><button type="submit" data-i18n="add">Add</button></form>
+    </section>
+
+    <section class="glass card focus" aria-labelledby="focusTitle">
+      <div class="section-head"><h2 id="focusTitle" data-i18n="focus">Focus timer</h2></div>
+      <div id="timer" class="timer" aria-live="polite">25:00</div>
+      <div class="progress" aria-hidden="true"><span id="timerBar"></span></div>
+      <div class="row">
+        <button id="timerToggle" class="primary" data-i18n="start">Start</button>
+        <button id="timerReset" data-i18n="reset">Reset</button>
+      </div>
+    </section>
+
+    <section class="glass card notes" aria-labelledby="notesTitle">
+      <div class="section-head"><h2 id="notesTitle" data-i18n="notes">Notes</h2></div>
+      <textarea id="notes" rows="7"></textarea>
+    </section>
+  </div>
+  <p class="privacy" data-i18n="privacy">Local only. No account, no analytics, no tracking.</p>
+</main>
+
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <form method="dialog" class="settings">
+    <div class="section-head"><h2 id="settingsTitle" data-i18n="settings">Settings</h2><button class="icon-btn" value="close" aria-label="Close">✕</button></div>
+    <label><span data-i18n="name">Your name</span><input id="setName" maxlength="40"></label>
+    <label><span data-i18n="language">Language</span>
+      <select id="setLanguage"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select></label>
+    <label><span data-i18n="theme">Theme</span>
+      <select id="setTheme"><option value="aurora">Aurora</option><option value="sunset">Sunset</option><option value="ocean">Ocean</option><option value="mono">Mono</option></select></label>
+    <label><span data-i18n="searchEngine">Search engine</span>
+      <select id="setEngine"><option value="google">Google</option><option value="duckduckgo">DuckDuckGo</option><option value="bing">Bing</option></select></label>
+    <label><span data-i18n="focusLength">Focus length (minutes)</span>
+      <select id="setFocus"><option>5</option><option>15</option><option>25</option><option>45</option><option>60</option></select></label>
+    <label class="check"><input id="setHour12" type="checkbox"><span data-i18n="clock">12-hour clock</span></label>
+    <label class="check"><input id="setSeconds" type="checkbox"><span data-i18n="seconds">Show seconds</span></label>
+  </form>
+</dialog>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>

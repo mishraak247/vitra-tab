@@ -1,0 +1,1 @@
+{"name":"vitra-tab","version":"0.1.0","private":true,"type":"module","description":"VitraTab — original glass new-tab dashboard for Chrome. Local only, EN/HI/MR, MIT.","license":"MIT","engines":{"node":">=18"},"scripts":{"test":"node --test","build:demo":"node scripts/build-demo.mjs","check":"node --test && node scripts/validate.mjs"}}
